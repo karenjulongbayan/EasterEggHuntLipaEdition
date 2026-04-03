@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Easter Egg Hunt 🐣</title>
+<style>
+:root{
+  --pink:#D4537E;--pink-lt:#FBEAF0;--pink-dk:#72243E;--pink-md:#F4C0D1;
+  --blue:#378ADD;--blue-lt:#E6F1FB;--blue-dk:#0C447C;--blue-md:#B5D4F4;
+  --green:#639922;--green-lt:#EAF3DE;--green-dk:#27500A;--green-md:#C0DD97;
+  --purple:#7F77DD;--purple-lt:#EEEDFE;--purple-dk:#3C3489;--purple-md:#CECBF6;
+  --amber:#BA7517;--amber-lt:#FAEEDA;--amber-dk:#633806;--amber-md:#FAC775;
+  --coral:#D85A30;--coral-lt:#FAECE7;--coral-dk:#712B13;--coral-md:#F5C4B3;
+  --teal:#1D9E75;--teal-lt:#E1F5EE;--teal-dk:#085041;--teal-md:#9FE1CB;
+  --gray:#888780;--gray-lt:#F1EFE8;--gray-dk:#2C2C2A;--gray-md:#D3D1C7;
+  --bg:#FFF9F0;--white:#fff;--text:#2C2C2A;--text-muted:#5F5E5A;
+  --radius:20px;--radius-sm:14px;--radius-xs:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{font-size:18px}
+body{font-family:'Arial',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;max-width:600px;margin:0 auto;padding:0}
+.page-bg{background:repeating-linear-gradient(135deg,#FFF9F0 0,#FFF9F0 24px,#FFF0F5 24px,#FFF0F5 48px);min-height:100vh;padding-bottom:60px}
+
+/* SCREENS */
+.screen{display:none;padding:18px 16px;max-width:600px;margin:0 auto}
+.screen.active{display:block}
+
+/* CARDS */
+.card{background:var(--white);border-radius:var(--radius);padding:22px 20px;margin-bottom:18px;border:3px solid #FFD6E7;box-shadow:5px 5px 0 #FFD6E7}
+.card.blue{border-color:var(--blue-md);box-shadow:5px 5px 0 var(--blue-md)}
+.card.green{border-color:var(--green-md);box-shadow:5px 5px 0 var(--green-md)}
+.card.purple{border-color:var(--purple-md);box-shadow:5px 5px 0 var(--purple-md)}
+.card.amber{border-color:var(--amber-md);box-shadow:5px 5px 0 var(--amber-md)}
+.card.coral{border-color:var(--coral-md);box-shadow:5px 5px 0 var(--coral-md)}
+.card.teal{border-color:var(--teal-md);box-shadow:5px 5px 0 var(--teal-md)}
+.card.pink2{border-color:#ED93B1;box-shadow:5px 5px 0 #ED93B1}
+.card.gold{border-color:#EF9F27;box-shadow:5px 5px 0 #EF9F27}
+
+/* TYPOGRAPHY */
+h1{font-size:2rem;font-weight:800;line-height:1.2}
+h2{font-size:1.5rem;font-weight:700;margin-bottom:10px;line-height:1.3}
+h3{font-size:1.15rem;font-weight:700;margin-bottom:10px}
+p{font-size:1rem;line-height:1.75}
+.label-sm{font-size:0.7rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted)}
+
+/* ANIMATIONS */
+.wiggle{display:inline-block;animation:wiggle 2s ease-in-out infinite}
+@keyframes wiggle{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.bounce{animation:bnc 1s ease-in-out infinite}
+@keyframes bnc{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.pop-in{animation:popIn .55s cubic-bezier(.175,.885,.32,1.275) both}
+@keyframes popIn{0%{transform:scale(0);opacity:0}100%{transform:scale(1);opacity:1}}
+.slide-up{animation:slUp .4s ease both}
+@keyframes slUp{0%{transform:translateY(28px);opacity:0}100%{transform:translateY(0);opacity:1}}
+.pulse{animation:pls 1.4s ease-in-out infinite}
+@keyframes pls{0%,100%{opacity:1}50%{opacity:.45}}
+
+/* INPUTS */
+input[type=text],input[type=password]{
+  width:100%;padding:16px 18px;border:3px solid var(--purple-md);border-radius:var(--radius-sm);
+  font-size:1.05rem;font-family:'Arial',sans-serif;background:var(--white);color:var(--text);
+  margin-bottom:12px;outline:none;transition:border-color .2s;
+  -webkit-appearance:none;appearance:none
+}
+input:focus{border-color:var(--purple)}
+textarea{
+  width:100%;padding:14px 16px;border:3px solid var(--purple-md);border-radius:var(--radius-sm);
+  font-size:1rem;font-family:'Arial',sans-serif;resize:vertical;background:var(--white);color:var(--text);outline:none
+}
+select{
+  width:100%;padding:14px 16px;border:3px solid var(--purple-md);border-radius:var(--radius-sm);
+  font-size:1rem;font-family:'Arial',sans-serif;background:var(--white);color:var(--text);
+  margin-bottom:12px;outline:none;-webkit-appearance:none;appearance:none
+}
+
+/* BUTTONS */
+.btn{
+  cursor:pointer;padding:16px 26px;border-radius:var(--radius-sm);font-size:1rem;font-weight:700;
+  font-family:'Arial',sans-serif;border:3px solid;transition:transform .1s,box-shadow .1s;
+  display:inline-block;text-align:center;touch-action:manipulation;min-height:54px;
+  -webkit-appearance:none;appearance:none
+}
+.btn:active{transform:translateY(3px);box-shadow:none!important}
+.btn-pink{background:var(--pink-md);color:var(--pink-dk);border-color:var(--pink);box-shadow:4px 4px 0 var(--pink)}.btn-pink:hover{background:#ED93B1}
+.btn-green{background:var(--green-md);color:var(--green-dk);border-color:var(--green);box-shadow:4px 4px 0 var(--green)}.btn-green:hover{background:#97C459}
+.btn-purple{background:var(--purple-md);color:var(--purple-dk);border-color:var(--purple);box-shadow:4px 4px 0 var(--purple)}.btn-purple:hover{background:#AFA9EC}
+.btn-amber{background:var(--amber-md);color:var(--amber-dk);border-color:var(--amber);box-shadow:4px 4px 0 var(--amber)}.btn-amber:hover{background:#EF9F27}
+.btn-coral{background:var(--coral-md);color:var(--coral-dk);border-color:var(--coral);box-shadow:4px 4px 0 var(--coral)}.btn-coral:hover{background:#F0997B}
+.btn-gray{background:var(--gray-md);color:var(--gray-dk);border-color:var(--gray);box-shadow:4px 4px 0 var(--gray)}.btn-gray:hover{background:#B4B2A9}
+.btn-blue{background:var(--blue-md);color:var(--blue-dk);border-color:var(--blue);box-shadow:4px 4px 0 var(--blue)}.btn-blue:hover{background:#85B7EB}
+.btn-teal{background:var(--teal-md);color:var(--teal-dk);border-color:var(--teal);box-shadow:4px 4px 0 var(--teal)}.btn-teal:hover{background:#5DCAA5}
+.btn-gold{background:#FAC775;color:#412402;border-color:#EF9F27;box-shadow:4px 4px 0 #EF9F27}.btn-gold:hover{background:#EF9F27}
+.btn-sm{padding:12px 20px;font-size:.88rem;border-radius:var(--radius-xs);min-height:46px}
+.btn-full{width:100%;display:block}
+
+/* EGG GRID */
+.egg-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.egg-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:14px 8px;border-radius:18px;cursor:pointer;transition:transform .15s;border:3px solid;
+  min-height:84px;touch-action:manipulation}
+.egg-tile:active{transform:scale(0.93)}
+.egg-tile.solved{background:var(--green-lt);border-color:var(--green)}
+.egg-tile.open{background:var(--purple-lt);border-color:var(--purple)}
+.egg-tile-icon{font-size:2rem;line-height:1}
+.egg-tile-label{font-size:.72rem;font-weight:700;margin-top:5px}
+
+/* PROGRESS */
+.progress-track{height:18px;background:var(--pink-md);border-radius:9px;border:2.5px solid var(--pink);overflow:hidden;margin:10px 0}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--pink),var(--amber-md));border-radius:7px;transition:width .5s ease}
+
+/* PILLS */
+.pill{display:inline-block;padding:6px 14px;border-radius:30px;font-size:.78rem;font-weight:700;vertical-align:middle}
+.pill-pink{background:var(--pink-lt);color:#993556;border:2px solid var(--pink)}
+.pill-purple{background:var(--purple-lt);color:var(--purple-dk);border:2px solid var(--purple)}
+.pill-amber{background:var(--amber-lt);color:#854F0B;border:2px solid var(--amber)}
+.pill-green{background:var(--green-lt);color:#3B6D11;border:2px solid var(--green)}
+
+/* BUBBLES */
+.errbub{background:#FCEBEB;color:#A32D2D;border:2.5px solid #F09595;border-radius:var(--radius-sm);padding:14px 16px;font-size:.95rem;font-weight:700;margin:10px 0;display:none}
+.okbub{background:var(--green-lt);color:var(--green-dk);border:2.5px solid var(--green-md);border-radius:var(--radius-sm);padding:14px 16px;font-size:.95rem;font-weight:700;margin:10px 0;display:none}
+.hintbub{background:var(--amber-lt);color:var(--amber-dk);border:2.5px dashed var(--amber);border-radius:var(--radius-sm);padding:16px;font-size:.95rem;margin:12px 0;display:none;line-height:1.6}
+
+/* CODE DISPLAY */
+.code-disp{font-family:monospace;background:var(--purple-lt);color:var(--purple-dk);padding:10px 18px;border-radius:var(--radius-xs);font-size:1.4rem;font-weight:700;letter-spacing:5px;text-align:center;border:2.5px solid var(--purple)}
+
+/* MORSE */
+.morse-box{background:#0C447C;color:#B5D4F4;border-radius:var(--radius-sm);padding:20px 16px;font-family:monospace;font-size:1.1rem;letter-spacing:5px;text-align:center;margin:14px 0;border:3px solid #378ADD;word-break:break-all;line-height:1.8}
+.morse-btn{width:100%;padding:18px;border-radius:var(--radius-sm);font-size:1rem;font-weight:700;font-family:'Arial',sans-serif;background:#0C447C;color:#B5D4F4;border:3px solid #042C53;cursor:pointer;margin:10px 0;box-shadow:4px 4px 0 #042C53;min-height:58px}
+.morse-btn:hover{background:#185FA5}
+
+/* NAV TABS */
+.nav-bar{display:flex;gap:8px;margin-bottom:16px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+.nav-bar::-webkit-scrollbar{display:none}
+.nav-tab{padding:12px 18px;border-radius:30px;font-size:.88rem;font-weight:700;font-family:'Arial',sans-serif;border:2.5px solid var(--gray-md);cursor:pointer;background:var(--white);color:var(--text-muted);white-space:nowrap;min-height:46px;touch-action:manipulation}
+.nav-tab.active{background:var(--purple-md);color:var(--purple-dk);border-color:var(--purple)}
+
+/* ADMIN ROWS */
+.admin-row{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:2.5px dashed var(--pink-md);gap:10px;flex-wrap:wrap}
+.admin-row:last-child{border-bottom:none}
+
+/* REBUS IMG */
+.rebus-img{max-width:100%;max-height:260px;border-radius:var(--radius-sm);border:3px solid var(--coral-md);display:block;margin:0 auto}
+
+/* STAR ROW */
+.star-row{font-size:2rem;letter-spacing:8px;text-align:center;margin:10px 0}
+
+/* LEADERBOARD */
+.lb-row{display:flex;align-items:center;gap:12px;padding:16px;border-radius:var(--radius-sm);margin-bottom:10px;border:2.5px solid}
+.lb-row.first{background:var(--amber-lt);border-color:var(--amber)}
+.lb-row.second{background:var(--gray-lt);border-color:var(--gray)}
+.lb-row.third{background:var(--coral-lt);border-color:var(--coral)}
+.lb-row.other{background:var(--purple-lt);border-color:var(--purple-md)}
+.lb-rank{font-size:1.6rem;width:38px;text-align:center;flex-shrink:0}
+.lb-info{flex:1;min-width:0}
+.lb-name{font-weight:700;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb-eggs{font-size:.8rem;color:var(--text-muted);margin-top:2px}
+.lb-bar-wrap{width:64px;height:12px;background:var(--pink-md);border-radius:6px;overflow:hidden;flex-shrink:0}
+.lb-bar-fill{height:100%;background:linear-gradient(90deg,var(--pink),var(--amber-md));border-radius:6px;transition:width .5s}
+.lb-score{font-weight:700;font-size:1.15rem;min-width:28px;text-align:right;color:var(--purple-dk);flex-shrink:0}
+
+/* CELEBRATION */
+.celeb-hero{border-radius:26px;padding:36px 24px;text-align:center;margin-bottom:16px;border:3px solid}
+.celeb-egg-num{font-size:.72rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;opacity:.6;margin-bottom:10px}
+.celeb-big-icon{font-size:5rem;display:block;animation:popIn .6s cubic-bezier(.175,.885,.32,1.275) both;margin-bottom:12px;line-height:1}
+.celeb-title{font-size:1.75rem;font-weight:800;margin-bottom:8px;line-height:1.2}
+.celeb-subtitle{font-size:1rem;font-weight:700;opacity:.8}
+.celeb-emoji-row{font-size:1.5rem;letter-spacing:5px;text-align:center;margin:12px 0;animation:slUp .5s .2s both}
+.celeb-clue-card{border-radius:20px;padding:22px 20px;text-align:center;border:3px dashed;margin-bottom:20px;animation:slUp .5s .15s both}
+.celeb-clue-label{font-size:.72rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;opacity:.6}
+.celeb-clue-text{font-size:1.1rem;font-weight:700;line-height:1.6}
+.celeb-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;animation:slUp .5s .3s both}
+
+/* Q BOX */
+.qbox{background:var(--amber-lt);border:2.5px solid var(--amber-md);border-radius:var(--radius-sm);padding:18px;margin-bottom:16px;font-size:1rem;line-height:1.75}
+
+/* MIXED FONT PUZZLE (egg 10) */
+.mixed-font-word{display:flex;flex-wrap:wrap;justify-content:center;gap:0;margin:16px 0;line-height:1.1}
+.mixed-font-word span{font-size:2.4rem;font-weight:700}
+.mf-calibri{font-family:'Calibri','Cambria',Georgia,serif}
+.mf-arial{font-family:'Arial',Helvetica,sans-serif}
+.mf-georgia{font-family:Georgia,'Times New Roman',serif}
+.mf-courier{font-family:'Courier New',Courier,monospace}
+.mf-verdana{font-family:Verdana,Geneva,sans-serif}
+.mf-impact{font-family:Impact,Charcoal,sans-serif}
+.mf-times{font-family:'Times New Roman',Times,serif}
+
+/* SETUP BANNER */
+.setup-banner{background:var(--amber-lt);border:2.5px dashed var(--amber);border-radius:var(--radius-sm);padding:18px;margin-bottom:16px;font-size:.9rem;color:var(--amber-dk);line-height:1.65}
+.setup-banner strong{display:block;margin-bottom:6px;font-size:1rem}
+.setup-banner a{color:var(--blue-dk);font-weight:700}
+.setup-banner ol{margin:8px 0 8px 20px}
+
+/* CONFETTI */
+#confetti-canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;display:none}
+
+/* SCORE BAR */
+.score-bar{display:flex;justify-content:space-between;align-items:center;background:var(--white);border-radius:var(--radius);padding:18px 20px;margin-bottom:12px;border:3px solid #FFD6E7;box-shadow:5px 5px 0 #FFD6E7}
+.score-name{font-weight:700;font-size:1.1rem;color:var(--pink)}
+.score-num{font-weight:800;font-size:1.4rem;color:var(--purple-dk)}
+
+/* PUZZLE HEADER */
+.puzz-header{display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+
+/* ANSWER INPUT ZONE */
+.answer-zone{margin-top:6px}
+.answer-zone input{font-size:1.1rem;padding:18px}
+
+/* SCROLLABLE ADMIN */
+.admin-puzzle-scroll{max-height:none}
+</style>
+</head>
+<body>
+<canvas id="confetti-canvas"></canvas>
+<div class="page-bg">
+
+<!-- ===== WELCOME ===== -->
+<div id="sc-welcome" class="screen active">
+  <div style="text-align:center;padding:24px 0 14px">
+    <div style="font-size:5rem;line-height:1" class="bounce">🐣</div>
+    <h1 class="wiggle" style="color:var(--pink);margin-top:10px">Easter Egg Hunt!</h1>
+    <p style="color:#993556;font-size:1rem;margin-top:6px">🌸 Happy Easter to our family! 🌸</p>
+  </div>
+  <div class="card">
+    <div style="font-size:1.3rem;margin-bottom:8px">🐰 Welcome!</div>
+    <p id="welcome-text" style="color:var(--text-muted);font-size:.95rem"></p>
+  </div>
+  <div class="card purple">
+    <h3 style="color:var(--purple-dk)">Who are you? 🌟</h3>
+    <input type="text" id="player-name" placeholder="Type your name here..." autocomplete="off">
+    <button class="btn btn-pink btn-full" onclick="startHunt()">Let's Hunt! 🥚</button>
+    <div class="errbub" id="welcome-err"></div>
+  </div>
+  <div style="text-align:center;margin-top:8px">
+    <button onclick="showAdminLogin()" style="font-size:.85rem;color:var(--gray);border:none;background:none;cursor:pointer;font-family:Arial,sans-serif;padding:10px">🔐 Admin</button>
+  </div>
+</div>
+
+<!-- ===== HUNT ===== -->
+<div id="sc-hunt" class="screen">
+  <div class="score-bar">
+    <div>
+      <div class="label-sm">Hunter</div>
+      <div class="score-name" id="hunt-name">—</div>
+    </div>
+    <div style="text-align:right">
+      <div class="label-sm">Score</div>
+      <div class="score-num" id="hunt-score">0/11 🥚</div>
+    </div>
+  </div>
+  <div class="progress-track"><div class="progress-fill" id="hunt-bar" style="width:0%"></div></div>
+  <div class="nav-bar">
+    <button class="nav-tab active" id="htab-eggs" onclick="huntTab('eggs')">🥚 My Eggs</button>
+    <button class="nav-tab" id="htab-code" onclick="huntTab('code')">🔑 Enter Code</button>
+    <button class="nav-tab" id="htab-lb" onclick="huntTab('lb')">🏆 Leaderboard</button>
+  </div>
+  <div id="ht-eggs">
+    <div class="card blue">
+      <h3 style="color:var(--blue-dk)">Your egg map 🗺️</h3>
+      <p style="font-size:.85rem;color:var(--text-muted);margin-bottom:4px">Tap a solved egg to review its clue!</p>
+      <div class="egg-grid" id="egg-grid"></div>
+    </div>
+  </div>
+  <div id="ht-code" style="display:none">
+    <div class="card amber">
+      <h3 style="color:#854F0B">Found an egg? 🎉</h3>
+      <p style="font-size:.95rem;color:var(--amber-dk);margin-bottom:14px">Type the secret code written on the egg:</p>
+      <input type="text" id="code-in" placeholder="Enter code here..." style="text-transform:uppercase;letter-spacing:4px;font-size:1.3rem;text-align:center;font-weight:700" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false">
+      <button class="btn btn-amber btn-full" onclick="submitCode()">Unlock! 🔓</button>
+      <div class="errbub" id="code-err"></div>
+      <div class="okbub" id="code-ok"></div>
+    </div>
+  </div>
+  <div id="ht-lb" style="display:none">
+    <div class="card gold">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+        <h3 style="color:#633806;margin:0">🏆 Live Leaderboard</h3>
+        <button class="btn btn-amber btn-sm" onclick="loadLeaderboard()">↻ Refresh</button>
+      </div>
+      <div id="lb-list"><p style="font-size:.95rem;color:var(--text-muted);text-align:center;padding:20px 0">Loading scores...</p></div>
+      <p style="font-size:.75rem;color:var(--text-muted);text-align:center;margin-top:12px" id="lb-updated"></p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PUZZLE ===== -->
+<div id="sc-puzzle" class="screen">
+  <div class="puzz-header">
+    <button class="btn btn-gray btn-sm" onclick="goBack()">← Back</button>
+    <span class="pill pill-pink" id="pz-egg-label">Egg 1</span>
+    <span class="pill pill-purple" id="pz-type-label">Riddle</span>
+    <span class="pill pill-green" id="pz-status-label">Open</span>
+  </div>
+  <div id="pz-card" class="card">
+    <div style="text-align:center;font-size:3.5rem;margin-bottom:10px;line-height:1" id="pz-icon">🥚</div>
+    <h2 id="pz-title" style="color:var(--pink);text-align:center"></h2>
+    <p id="pz-inst" style="font-size:.88rem;color:var(--text-muted);text-align:center;margin-bottom:16px"></p>
+    <div id="pz-rebus-wrap" style="display:none;text-align:center;margin-bottom:14px">
+      <img id="pz-rebus-img" class="rebus-img" src="" alt="Rebus puzzle">
+    </div>
+    <div id="pz-morse-wrap" style="display:none">
+      <div class="morse-box" id="pz-morse-code"></div>
+      <button class="morse-btn" onclick="openMorseLink()">📻 Listen to the Morse Code</button>
+      <p style="font-size:.82rem;color:var(--text-muted);text-align:center;margin-bottom:10px">A new tab will open — listen carefully!</p>
+    </div>
+    <div id="pz-qbox"></div>
+    <div class="answer-zone" id="pz-answer-area">
+      <input type="text" id="pz-answer" placeholder="Type your answer here..." autocomplete="off" autocorrect="off" spellcheck="false">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px">
+        <button class="btn btn-green" style="flex:1" onclick="submitAnswer()">Submit! ✨</button>
+        <button class="btn btn-amber btn-sm" onclick="showHint()">💡 Hint</button>
+      </div>
+    </div>
+    <div class="hintbub" id="pz-hint"></div>
+    <div class="errbub" id="pz-err"></div>
+    <div id="pz-already-solved" style="display:none">
+      <div style="background:var(--green-lt);border:2.5px solid var(--green-md);border-radius:var(--radius-sm);padding:16px;margin-top:14px;text-align:center">
+        <p style="font-weight:700;color:var(--green-dk);margin-bottom:6px;font-size:1.05rem">✅ Already solved!</p>
+        <p style="font-size:.9rem;color:#3B6D11" id="pz-review-clue"></p>
+        <button class="btn btn-green btn-sm" style="margin-top:12px" onclick="showCelebration(currentPuzzleId)">See celebration again 🎉</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CELEBRATION ===== -->
+<div id="sc-celebrate" class="screen">
+  <div style="display:flex;gap:10px;align-items:center;margin-bottom:14px">
+    <button class="btn btn-gray btn-sm" onclick="goBack()">← Back</button>
+  </div>
+  <div class="celeb-hero" id="celeb-hero">
+    <div class="celeb-egg-num" id="celeb-egg-num">EGG 1 OF 11</div>
+    <span class="celeb-big-icon" id="celeb-icon">🌸</span>
+    <div class="celeb-title" id="celeb-title">You cracked it!</div>
+    <div class="celeb-subtitle" id="celeb-subtitle"></div>
+  </div>
+  <div class="celeb-emoji-row" id="celeb-emoji-row">🎉🥚🎊🐣🎉</div>
+  <div class="celeb-clue-card" id="celeb-clue-card">
+    <div class="celeb-clue-label">📍 Your next clue</div>
+    <div class="celeb-clue-text" id="celeb-clue-text"></div>
+  </div>
+  <div class="celeb-actions">
+    <button class="btn" id="celeb-next-btn" onclick="celebNext()">Hunt the next egg! 🥚</button>
+    <button class="btn btn-gray btn-sm" onclick="gotoMap()">Back to map 🗺️</button>
+  </div>
+</div>
+
+<!-- ===== ALL DONE ===== -->
+<div id="sc-done" class="screen">
+  <div style="text-align:center;padding:28px 0">
+    <div style="font-size:5rem;line-height:1" class="bounce">🏆</div>
+    <h1 style="color:var(--pink);margin-top:12px">You did it!!</h1>
+    <p style="color:#854F0B;font-size:1rem;margin-top:8px">All 11 eggs found! 🐣🐣🐣</p>
+  </div>
+  <div class="star-row">🌟⭐🌟⭐🌟</div>
+  <div class="card amber" style="text-align:center;margin-top:18px">
+    <div style="font-size:3rem;margin-bottom:10px">🎊🐰🎊</div>
+    <h2 style="color:#854F0B">Amazing job, <span id="done-name"></span>!</h2>
+    <p style="color:var(--amber-dk);margin-top:10px;font-size:.95rem">You solved every single puzzle and found all 11 Easter eggs. You are an Easter champion! 🏆</p>
+    <div style="margin-top:16px;font-size:2rem;letter-spacing:6px">🥚🥚🥚🥚🥚🥚</div>
+    <div style="font-size:2rem;letter-spacing:6px;margin-top:4px">🥚🥚🥚🥚🥚</div>
+    <p style="color:#854F0B;font-weight:700;font-size:1rem;margin-top:18px;line-height:1.6" id="done-final-clue"></p>
+  </div>
+  <div style="display:flex;gap:12px;justify-content:center;margin-top:18px;flex-wrap:wrap">
+    <button class="btn btn-gold" onclick="gotoLeaderboard()">🏆 See Leaderboard</button>
+    <button class="btn btn-gray btn-sm" onclick="gotoMap()">Back to map</button>
+  </div>
+</div>
+
+<!-- ===== ADMIN LOGIN ===== -->
+<div id="sc-admin-login" class="screen">
+  <div style="text-align:center;padding:24px 0 12px"><div style="font-size:3.5rem">🔐</div><h2 style="color:var(--purple-dk);margin-top:8px">Admin Login</h2></div>
+  <div class="card purple">
+    <input type="text" id="al-user" placeholder="Username" autocomplete="off">
+    <input type="password" id="al-pass" placeholder="Password">
+    <button class="btn btn-purple btn-full" onclick="adminLogin()">Login</button>
+    <div class="errbub" id="al-err"></div>
+    <button onclick="goBack()" class="btn btn-gray btn-sm btn-full" style="margin-top:12px">← Back</button>
+  </div>
+</div>
+
+<!-- ===== ADMIN PANEL ===== -->
+<div id="sc-admin" class="screen">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+    <h1 style="color:var(--pink);font-size:1.4rem">🐣 Admin Panel</h1>
+    <button class="btn btn-coral btn-sm" onclick="exitAdmin()">Exit</button>
+  </div>
+  <div class="setup-banner">
+    <strong>⚙️ Leaderboard Setup — JSONBin (free!)</strong>
+    <ol>
+      <li>Go to <a href="https://jsonbin.io" target="_blank">jsonbin.io</a> → Sign up free</li>
+      <li>Click <strong>+ New Bin</strong> → paste <code style="background:#fff;padding:2px 6px;border-radius:4px">{}</code> → Save</li>
+      <li>Copy the <strong>BIN ID</strong> from the URL</li>
+      <li>Go to <strong>API Keys</strong> tab → copy your <strong>Access Key</strong></li>
+      <li>Paste both below and tap Save</li>
+    </ol>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+      <div style="flex:1;min-width:160px">
+        <div class="label-sm" style="margin-bottom:5px">BIN ID</div>
+        <input type="text" id="cfg-bin" placeholder="64abc123..." style="margin-bottom:0;border-color:var(--amber)">
+      </div>
+      <div style="flex:1;min-width:160px">
+        <div class="label-sm" style="margin-bottom:5px">Access Key</div>
+        <input type="text" id="cfg-key" placeholder="$2b$10$..." style="margin-bottom:0;border-color:var(--amber)">
+      </div>
+    </div>
+    <button class="btn btn-amber btn-sm" style="margin-top:12px" onclick="saveConfig()">Save Config 💾</button>
+    <span id="cfg-ok" style="font-size:.88rem;color:var(--green-dk);font-weight:700;display:none;margin-left:10px">Saved!</span>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-tab active" id="atab-puzzles" onclick="adminTab('puzzles')">Puzzles</button>
+    <button class="nav-tab" id="atab-codes" onclick="adminTab('codes')">Codes</button>
+    <button class="nav-tab" id="atab-welcome" onclick="adminTab('welcome')">Welcome</button>
+    <button class="nav-tab" id="atab-players" onclick="adminTab('players')">Players</button>
+  </div>
+  <div id="at-puzzles"><div id="puzzle-editor"></div></div>
+  <div id="at-codes" style="display:none">
+    <div class="card amber">
+      <h3 style="color:#854F0B">Egg codes 🥚</h3>
+      <p style="font-size:.88rem;color:var(--amber-dk);margin-bottom:14px">Write or print these on the physical eggs!</p>
+      <div id="codes-list" style="margin:12px 0"></div>
+      <button class="btn btn-amber btn-sm" onclick="regenCodes()" style="margin-top:4px">🔄 Regenerate all codes</button>
+    </div>
+  </div>
+  <div id="at-welcome" style="display:none">
+    <div class="card">
+      <h3>Edit welcome message</h3>
+      <textarea id="welcome-edit" rows="6"></textarea>
+      <button class="btn btn-green" style="margin-top:12px" onclick="saveWelcome()">Save 💾</button>
+      <div class="okbub" id="welcome-saved"></div>
+    </div>
+  </div>
+  <div id="at-players" style="display:none">
+    <div class="card coral">
+      <h3 style="color:var(--coral-dk)">Hunter progress 🏆</h3>
+      <div id="players-list" style="margin-top:10px"></div>
+      <button class="btn btn-coral btn-sm" style="margin-top:14px" onclick="clearProgress()">🗑️ Clear all local progress</button>
+    </div>
+    <div class="card" style="border-color:#F09595;box-shadow:5px 5px 0 #F09595;margin-top:4px">
+      <h3 style="color:#A32D2D">🔄 Reset leaderboard</h3>
+      <p style="font-size:.88rem;color:var(--text-muted);margin-bottom:12px">Clears everyone's scores from JSONBin. Use before Easter day starts!</p>
+      <button class="btn btn-sm" style="background:#FCEBEB;color:#A32D2D;border-color:#E24B4A;box-shadow:3px 3px 0 #A32D2D" onclick="resetLeaderboard()">Reset leaderboard</button>
+      <div class="okbub" id="lb-reset-ok"></div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end page-bg -->
+<script>
+// ============================================================
+// CONSTANTS
+// ============================================================
+const ADMIN_U='admin',ADMIN_P='hopely',SK='easter_hunt_v7';
+function mkCode(){const c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<5;i++)s+=c[Math.floor(Math.random()*c.length)];return s;}
+const EGG_BIG=['🌸','🐰','🌼','⭐','🦋','🌈','🍀','🎀','🌻','🏆','🎊'];
+const CARD_CLS=['pink2','blue','green','purple','amber','coral','teal','pink2','blue','gold','green'];
+const MEDALS=['🥇','🥈','🥉'];
+
+// Per-egg celebration themes (11 eggs)
+const EGG_THEMES=[
+  {bg:'#FBEAF0',border:'#D4537E',text:'#72243E',clBg:'#FFF0F5',clBorder:'#D4537E',btn:'btn-pink',emoji:'🌸🥚🌼🥚🌸',msgs:["You're on fire! 🔥","Incredible work! 🌟","Egg 1 down, 10 to go!"]},
+  {bg:'#E6F1FB',border:'#378ADD',text:'#0C447C',clBg:'#EEF6FF',clBorder:'#378ADD',btn:'btn-blue',emoji:'🐰💙🥚💙🐰',msgs:["Blue-tiful solving! 💙","You're a genius! 🧠","Egg 2 cracked! ✨"]},
+  {bg:'#EAF3DE',border:'#639922',text:'#27500A',clBg:'#F0F9E4',clBorder:'#639922',btn:'btn-green',emoji:'🌿🥚🌈🥚🌿',msgs:["Going green! 💚","Absolutely brilliant! 🌿","3 down — amazing! 🌱"]},
+  {bg:'#EEEDFE',border:'#7F77DD',text:'#3C3489',clBg:'#F4F3FF',clBorder:'#7F77DD',btn:'btn-purple',emoji:'💜🔮🥚🔮💜',msgs:["Purple power! 💜","4 eggs found! 🔮","You're unstoppable! 🌟"]},
+  {bg:'#FAEEDA',border:'#BA7517',text:'#633806',clBg:'#FFF8EE',clBorder:'#BA7517',btn:'btn-amber',emoji:'✨🥚⭐🥚✨',msgs:["Golden solving! ✨","Nearly halfway! 🌟","You decoded it! 🏅"]},
+  {bg:'#FAECE7',border:'#D85A30',text:'#712B13',clBg:'#FFF4F0',clBorder:'#D85A30',btn:'btn-coral',emoji:'🪸🔥🥚🔥🪸',msgs:["Hot stuff! 🔥","More than halfway! 🎳","Coral-y awesome! 🪸"]},
+  {bg:'#E1F5EE',border:'#1D9E75',text:'#085041',clBg:'#EEFAF5',clBorder:'#1D9E75',btn:'btn-teal',emoji:'🌊🐬🥚🐬🌊',msgs:["Teal-ific solving! 💚","7 eggs! Almost there! 🌊","Egg hunter pro! 🥚"]},
+  {bg:'#FBEAF0',border:'#ED93B1',text:'#72243E',clBg:'#FFF5F8',clBorder:'#ED93B1',btn:'btn-pink',emoji:'🎀💕🥚💕🎀',msgs:["Only 3 more to go! 🌸","8 eggs — impressive! 💕","Practically a champion! 🎀"]},
+  {bg:'#EEEDFE',border:'#7F77DD',text:'#3C3489',clBg:'#F4F3FF',clBorder:'#AFA9EC',btn:'btn-purple',emoji:'💙🌈🥚🌈💙',msgs:["9 eggs found! 🎉","Just 2 more! 😱","So close to the end! 🌈"]},
+  {bg:'#FAEEDA',border:'#EF9F27',text:'#412402',clBg:'#FFF8EE',clBorder:'#EF9F27',btn:'btn-gold',emoji:'🔍✏️🥚✏️🔍',msgs:["Font master! 🔍","10 eggs — ONE LEFT! 😱","The final egg awaits! 🏆"]},
+  {bg:'#EAF3DE',border:'#639922',text:'#27500A',clBg:'#F0F9E4',clBorder:'#97C459',btn:'btn-green',emoji:'🏆👑🎊👑🏆',msgs:["YOU DID IT! 🏆🎊🏆","ALL 11 EGGS FOUND! 🐣","Easter Hunt CHAMPION! 👑"]}
+];
+
+// ============================================================
+// PUZZLE DATA (11 puzzles, egg 10 = mixed fonts per letter)
+// ============================================================
+const PUZZLES_DEFAULT=[
+  {id:1,title:'Wake-Up Riddle!',type:'riddle',icon:'⏰',
+   q:'I have hands but never clap, a face but no eyes, and I wake you up every morning. What am I?',
+   a:'clock',hint:'Tick tock... you check it every morning!',
+   next:'Peek near the thing that wakes you up every day! ⏰'},
+  {id:2,title:'Garden Whispers',type:'riddle',icon:'🌿',
+   q:'I drink water without being thirsty. I face the sun but I do not get warm. I cannot walk, yet I grow. What am I?',
+   a:'plant',hint:'Something green and alive in your yard!',
+   next:'Head to the garden or a potted plant nearby! 🌿'},
+  {id:3,title:'Rainbow Pattern',type:'pattern',icon:'🌈',
+   q:'What colour comes next in this rainbow pattern?\n🔴 🟠 🟡 🟢 🔵 🟣 🔴 🟠 🟡 🟢 🔵 ___',
+   a:'purple',hint:'Follow the rainbow order from the very beginning!',
+   next:'Look under something purple in the house! 💜'},
+  {id:4,title:'Silly Riddle',type:'riddle',icon:'😄',
+   q:'What has ears but cannot hear? You might find it in the kitchen!',
+   a:'corn',hint:'It grows in a field and has kernels!',
+   next:'Hop to the kitchen — look near the corn or corn snacks! 🌽'},
+  {id:5,title:'Morse Code Mystery',type:'morse',icon:'📻',
+   q:'Listen to the audio recording carefully. Decode the Morse code to find the answer!',
+   a:'easter',morseCode:'. .- ... - . .-.',
+   morseLink:'https://morsecode.world/international/decoder/audio-decoder-adaptive.html',
+   hint:'Each letter: . = E, .- = A, ... = S, - = T, . = E, .-. = R',
+   next:'You cracked the code! The egg is near the front door! 🚪'},
+  {id:6,title:'Word Scramble!',type:'scramble',icon:'🔤',
+   q:'Unscramble these letters to find the Easter word:\n\n🔤   T  E  S  A  R',
+   a:'easter',hint:'It happens every spring with eggs and bunnies!',
+   next:'Hop over to the living room sofa! 🐰'},
+  {id:7,title:'Rebus Puzzle!',type:'rebus',icon:'🖼️',
+   q:'Look at the image and decode the word or phrase it shows!',
+   a:'',hint:'Look at each part of the image and sound it out!',
+   next:'Amazing! Check behind the sofa cushions! 🛋️',rebusImage:null},
+  {id:8,title:'Maths Magic',type:'math',icon:'🔢',
+   q:'I am thinking of a number.\nMultiply it by 4 and add 8 — you get 32.\nWhat is my number?',
+   a:'6',hint:'Work backwards: 32 − 8 = 24, then 24 ÷ 4 = ?',
+   next:'The answer leads you to step number 6 on the stairs! 🪜'},
+  {id:9,title:'True or False?',type:'truefalse',icon:'❓',
+   q:'True or False:\n\nEaster always falls on the same date every year.',
+   a:'false',hint:'Unlike Christmas on Dec 25th, Easter moves around the calendar!',
+   next:'Great thinking! Your egg is hiding on the windowsill! 🪟'},
+  {id:10,title:'The Mixed Font Puzzle',type:'mixedfont',icon:'✏️',
+   q:'CALIBRI',
+   a:'calibri',
+   hint:'Look at the BIG letters above — each one is in a different font. But one special font is repeated the MOST. What font appears the most?',
+   next:'Font detective! Find the egg near the bookshelf! 📚'},
+  {id:11,title:'The Final Riddle',type:'riddle',icon:'🏆',
+   q:'I am at the end of every RAINBOW, the start of every RACE, the middle of every SURPRISE, and I am just one letter. What am I?',
+   a:'r',hint:"Look at the word 'surprise' — what letter is right in the middle?",
+   next:'🏆 YOU FOUND ALL 11 EGGS! The big Easter basket is waiting for you! 🎊🐣🎊'}
+];
+
+// ============================================================
+// STATE
+// ============================================================
+function loadState(){
+  try{const r=localStorage.getItem(SK);if(r)return JSON.parse(r);}catch(e){}
+  const codes={};PUZZLES_DEFAULT.forEach(p=>{codes[p.id]=mkCode();});
+  return{puzzles:JSON.parse(JSON.stringify(PUZZLES_DEFAULT)),codes,hunters:{},
+    welcome:'Welcome to our family Easter egg hunt! Find all 11 hidden eggs. Each egg has a secret code — enter it to unlock a puzzle. Solve the puzzle to find where the next egg is hiding. Good luck and Happy Easter! 🐰',
+    binId:'',apiKey:''};
+}
+function save(){try{localStorage.setItem(SK,JSON.stringify(state));}catch(e){}}
+
+let state=loadState(),player=null,currentPuzzleId=null,screenStack=[];
+
+// ============================================================
+// CONFETTI
+// ============================================================
+let confAnim=null;
+function launchConfetti(){
+  const canvas=document.getElementById('confetti-canvas');
+  const ctx=canvas.getContext('2d');
+  canvas.style.display='block';
+  canvas.width=window.innerWidth;canvas.height=window.innerHeight;
+  const cols=['#D4537E','#FAC775','#7F77DD','#1D9E75','#378ADD','#F5C4B3','#C0DD97','#ED93B1','#9FE1CB','#CECBF6'];
+  const pieces=[];
+  for(let i=0;i<200;i++){pieces.push({x:Math.random()*canvas.width,y:-20-Math.random()*220,w:8+Math.random()*10,h:5+Math.random()*5,color:cols[Math.floor(Math.random()*cols.length)],rot:Math.random()*360,rs:(Math.random()-0.5)*8,vx:(Math.random()-0.5)*3.5,vy:3+Math.random()*4.5,alpha:1});}
+  let frame=0;
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    let alive=false;
+    pieces.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.rot+=p.rs;if(frame>110)p.alpha=Math.max(0,p.alpha-0.013);if(p.y<canvas.height+20)alive=true;ctx.save();ctx.globalAlpha=p.alpha;ctx.translate(p.x,p.y);ctx.rotate(p.rot*Math.PI/180);ctx.fillStyle=p.color;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore();});
+    frame++;if(alive&&frame<300){confAnim=requestAnimationFrame(draw);}else{canvas.style.display='none';ctx.clearRect(0,0,canvas.width,canvas.height);}
+  }
+  if(confAnim)cancelAnimationFrame(confAnim);draw();
+}
+
+// ============================================================
+// SCREEN NAV
+// ============================================================
+function showScreen(id,push=true){
+  const cur=document.querySelector('.screen.active');
+  if(push&&cur)screenStack.push(cur.id);
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+function goBack(){
+  if(screenStack.length>0){const prev=screenStack.pop();document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(prev).classList.add('active');if(prev==='sc-hunt')refreshHunt();window.scrollTo(0,0);}
+  else{screenStack=[];showScreen('sc-hunt',false);refreshHunt();}
+}
+function gotoMap(){screenStack=[];showScreen('sc-hunt',false);refreshHunt();}
+function gotoLeaderboard(){screenStack=[];showScreen('sc-hunt',false);refreshHunt();huntTab('lb');}
+
+function se(id,msg){const e=document.getElementById(id);if(e){e.textContent=msg;e.style.display='block';}}
+function he(id){const e=document.getElementById(id);if(e)e.style.display='none';}
+function ss(id,msg){const e=document.getElementById(id);if(e){e.textContent=msg;e.style.display='block';}}
+function esc(s){return(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+// ============================================================
+// MIXED FONT PUZZLE RENDERER (egg 10)
+// Each letter of "CALIBRI" is in a different font, Calibri appears most
+// ============================================================
+function buildMixedFontWord(word){
+  // fonts: calibri appears on C, L, I, R, I (5 out of 7 = most)
+  // others: A=arial, B=georgia — so calibri is clearly the dominant one
+  const fontMap={
+    'C':'mf-calibri','A':'mf-arial','L':'mf-calibri','I':'mf-calibri',
+    'B':'mf-georgia','R':'mf-calibri','I2':'mf-calibri'
+  };
+  const fontColors={
+    'mf-calibri':'#D4537E','mf-arial':'#185FA5','mf-georgia':'#27500A',
+    'mf-courier':'#633806','mf-verdana':'#3C3489','mf-impact':'#712B13','mf-times':'#085041'
+  };
+  const fontNames={
+    'mf-calibri':'Calibri','mf-arial':'Arial','mf-georgia':'Georgia',
+    'mf-courier':'Courier New','mf-verdana':'Verdana','mf-impact':'Impact','mf-times':'Times New Roman'
+  };
+  const letters=word.toUpperCase().split('');
+  const fonts=['mf-calibri','mf-arial','mf-calibri','mf-calibri','mf-georgia','mf-calibri','mf-calibri'];
+  let html='<div class="mixed-font-word">';
+  letters.forEach((l,i)=>{
+    const f=fonts[i]||'mf-calibri';
+    const color=fontColors[f]||'#D4537E';
+    html+=`<span class="${f}" style="color:${color};font-size:2.6rem;font-weight:700" title="${fontNames[f]}">${l}</span>`;
+  });
+  html+='</div>';
+  html+=`<div style="margin-top:10px;padding:12px 14px;background:#FFF0FA;border-radius:14px;border:2px dashed #D4537E">
+    <p style="font-size:.88rem;color:#72243E;text-align:center;font-family:'Calibri','Cambria',Georgia,serif">
+      Each letter above is written in a <strong style="font-family:'Calibri','Cambria',Georgia,serif">different font</strong>.<br>
+      <span style="font-family:'Calibri','Cambria',Georgia,serif">Which font appears the <strong style="font-family:'Calibri','Cambria',Georgia,serif">most</strong>?</span>
+    </p>
+    <p style="font-size:.78rem;color:#993556;text-align:center;margin-top:6px;font-family:'Calibri','Cambria',Georgia,serif">
+      Tap and hold a letter to see its font name!
+    </p>
+  </div>`;
+  return html;
+}
+
+// ============================================================
+// CELEBRATION
+// ============================================================
+function showCelebration(puzzleId){
+  const p=state.puzzles.find(x=>x.id===puzzleId);
+  const th=EGG_THEMES[puzzleId-1]||EGG_THEMES[0];
+  const isLast=(puzzleId===state.puzzles.length);
+  const hero=document.getElementById('celeb-hero');
+  hero.style.background=th.bg;hero.style.borderColor=th.border;hero.style.color=th.text;
+  document.getElementById('celeb-egg-num').textContent='EGG '+puzzleId+' OF '+state.puzzles.length;
+  document.getElementById('celeb-icon').textContent=EGG_BIG[puzzleId-1]||'🥚';
+  const msgs=th.msgs;document.getElementById('celeb-title').textContent=msgs[Math.floor(Math.random()*msgs.length)];
+  document.getElementById('celeb-subtitle').textContent=p?p.title:'';
+  document.getElementById('celeb-emoji-row').textContent=th.emoji||'🎉🥚🎉🥚🎉';
+  const cc=document.getElementById('celeb-clue-card');cc.style.background=th.clBg;cc.style.borderColor=th.clBorder;
+  document.getElementById('celeb-clue-text').textContent=p?p.next:'Go find the next egg!';
+  const nb=document.getElementById('celeb-next-btn');
+  if(isLast){nb.textContent='See my trophy! 🏆';nb.className='btn btn-gold';}
+  else{nb.textContent='Hunt the next egg! 🥚';nb.className='btn '+th.btn;}
+  showScreen('sc-celebrate');
+  setTimeout(launchConfetti,200);
+}
+function celebNext(){
+  const h=state.hunters[player]||{found:[]};
+  if(h.found.length>=state.puzzles.length){
+    const lp=state.puzzles[state.puzzles.length-1];
+    document.getElementById('done-name').textContent=player;
+    document.getElementById('done-final-clue').textContent=lp?lp.next:'';
+    showScreen('sc-done');setTimeout(launchConfetti,300);
+  }else{screenStack=[];showScreen('sc-hunt',false);refreshHunt();huntTab('code');}
+}
+
+// ============================================================
+// JSONBIN LEADERBOARD
+// ============================================================
+function jH(){return{'Content-Type':'application/json','X-Master-Key':state.apiKey,'X-Access-Key':state.apiKey};}
+function bUrl(){return'https://api.jsonbin.io/v3/b/'+state.binId;}
+async function readBin(){if(!state.binId||!state.apiKey)return null;try{const r=await fetch(bUrl(),{headers:jH()});if(!r.ok)return null;const j=await r.json();return j.record||{};}catch(e){return null;}}
+async function writeBin(data){if(!state.binId||!state.apiKey)return false;try{const r=await fetch(bUrl(),{method:'PUT',headers:jH(),body:JSON.stringify(data)});return r.ok;}catch(e){return false;}}
+async function pushScore(name,eggs){const data=await readBin();if(data===null)return;const key=name.toLowerCase().replace(/\s+/g,'_');const ex=data[key];if(!ex||eggs>ex.eggs){data[key]={name,eggs,ts:Date.now()};await writeBin(data);}}
+async function loadLeaderboard(){
+  const el=document.getElementById('lb-list'),upd=document.getElementById('lb-updated');
+  if(!state.binId||!state.apiKey){if(el)el.innerHTML='<p style="font-size:.95rem;color:var(--text-muted);text-align:center;padding:20px 0">Leaderboard not set up yet.<br>Go to Admin → enter JSONBin details!</p>';return;}
+  if(el)el.innerHTML='<p style="font-size:.95rem;color:var(--text-muted);text-align:center;padding:14px 0" class="pulse">Loading scores... 🐣</p>';
+  const data=await readBin();
+  if(data===null){if(el)el.innerHTML='<p style="font-size:.95rem;color:var(--text-muted);text-align:center;padding:20px 0">Could not load. Check JSONBin config in Admin!</p>';return;}
+  const entries=Object.values(data).filter(e=>e.name);entries.sort((a,b)=>b.eggs-a.eggs||(a.ts||0)-(b.ts||0));
+  if(!entries.length){if(el)el.innerHTML='<p style="font-size:.95rem;color:var(--text-muted);text-align:center;padding:20px 0">No hunters yet — be the first! 🥚</p>';return;}
+  if(el)el.innerHTML=entries.map((e,i)=>{const cls=i===0?'first':i===1?'second':i===2?'third':'other';const medal=MEDALS[i]||(i+1)+'';const pct=Math.round((e.eggs/11)*100);const isMe=player&&e.name.toLowerCase()===player.toLowerCase();
+    return'<div class="lb-row '+cls+'"'+(isMe?' style="outline:3px solid #7F77DD;outline-offset:2px"':'')+'>'+
+    '<div class="lb-rank">'+medal+'</div>'+
+    '<div class="lb-info"><div class="lb-name">'+esc(e.name)+(isMe?' <span class="pill pill-purple" style="font-size:.7rem;padding:4px 10px">You!</span>':'')+'</div><div class="lb-eggs">'+e.eggs+' / 11 eggs</div></div>'+
+    '<div class="lb-bar-wrap"><div class="lb-bar-fill" style="width:'+pct+'%"></div></div>'+
+    '<div class="lb-score">'+e.eggs+'</div></div>';}).join('');
+  if(upd)upd.textContent='Updated: '+new Date().toLocaleTimeString();
+}
+async function resetLeaderboard(){if(!confirm('Reset the entire leaderboard? This cannot be undone!'))return;const ok=await writeBin({});if(ok){ss('lb-reset-ok','Leaderboard cleared! 🎉');setTimeout(()=>he('lb-reset-ok'),3000);}else alert('Failed. Check JSONBin config.');}
+
+// ============================================================
+// HUNT
+// ============================================================
+function startHunt(){
+  const name=document.getElementById('player-name').value.trim();
+  if(!name){se('welcome-err','Please tell us your name first! 🥺');return;}
+  he('welcome-err');player=name;
+  if(!state.hunters[name])state.hunters[name]={name,found:[]};
+  save();pushScore(name,state.hunters[name].found.length);
+  document.getElementById('hunt-name').textContent=name;
+  screenStack=[];refreshHunt();showScreen('sc-hunt');
+}
+function refreshHunt(){
+  if(!player)return;
+  const h=state.hunters[player]||{found:[]};const n=h.found.length;
+  document.getElementById('hunt-score').textContent=n+'/11 🥚';
+  document.getElementById('hunt-bar').style.width=Math.round((n/11)*100)+'%';
+  const grid=document.getElementById('egg-grid');grid.innerHTML='';
+  state.puzzles.forEach((p,i)=>{
+    const solved=h.found.includes(p.id);
+    const div=document.createElement('div');div.className='egg-tile '+(solved?'solved':'open');
+    if(!solved){div.style.background='var(--purple-lt)';div.style.borderColor='var(--purple)';}
+    div.innerHTML='<div class="egg-tile-icon">'+(solved?EGG_BIG[i]:'🥚')+'</div><div class="egg-tile-label" style="color:'+(solved?'var(--green-dk)':'var(--purple-dk)')+'">Egg '+p.id+'</div>';
+    if(solved)div.onclick=()=>openPuzzle(p.id);
+    grid.appendChild(div);
+  });
+}
+function huntTab(t){
+  ['eggs','code','lb'].forEach(x=>{document.getElementById('ht-'+x).style.display=x===t?'block':'none';document.getElementById('htab-'+x).classList.toggle('active',x===t);});
+  if(t==='lb')loadLeaderboard();
+}
+function submitCode(){
+  const val=document.getElementById('code-in').value.trim().toUpperCase();
+  he('code-err');he('code-ok');
+  let found=null;
+  for(const[id,code] of Object.entries(state.codes)){if(code===val){found=parseInt(id);break;}}
+  if(!found){se('code-err','Hmm, that code is wrong! Check it and try again! 🤔');return;}
+  document.getElementById('code-in').value='';
+  ss('code-ok','Code accepted! Opening puzzle... 🎉');
+  setTimeout(()=>{he('code-ok');openPuzzle(found);},700);
+}
+
+// ============================================================
+// PUZZLE
+// ============================================================
+function openPuzzle(id){
+  const p=state.puzzles.find(x=>x.id===id);if(!p)return;
+  currentPuzzleId=id;
+  const h=state.hunters[player]||{found:[]};const solved=h.found.includes(id);
+  document.getElementById('pz-egg-label').textContent='Egg '+id;
+  document.getElementById('pz-type-label').textContent=p.type;
+  document.getElementById('pz-status-label').textContent=solved?'✅ Solved':'🔓 Open';
+  document.getElementById('pz-icon').textContent=p.icon||'🥚';
+  document.getElementById('pz-answer').value='';he('pz-err');he('pz-hint');
+  const card=document.getElementById('pz-card');
+  card.className='card '+(CARD_CLS[id-1]||'');
+  document.getElementById('pz-title').textContent=p.title;
+  const im={riddle:'🤔 Solve the riddle!',pattern:'🌈 What comes next in the pattern?',mixedfont:'✏️ Which font appears the most?',morse:'📻 Decode the Morse code!',scramble:'🔤 Unscramble the letters!',rebus:'🖼️ Decode the picture puzzle!',math:'🔢 Solve the maths problem!',truefalse:'❓ Type TRUE or FALSE!'};
+  document.getElementById('pz-inst').textContent=im[p.type]||'💡 Answer the puzzle!';
+  document.getElementById('pz-morse-wrap').style.display='none';
+  document.getElementById('pz-rebus-wrap').style.display='none';
+  const qbox=document.getElementById('pz-qbox');
+  if(p.type==='mixedfont'){
+    qbox.innerHTML=buildMixedFontWord(p.q||'CALIBRI');
+  } else if(p.type==='morse'){
+    qbox.innerHTML='<div class="qbox"><p style="white-space:pre-wrap">'+esc(p.q)+'</p></div>';
+    document.getElementById('pz-morse-code').textContent=p.morseCode||'';
+    document.getElementById('pz-morse-wrap').style.display='block';
+  } else if(p.type==='rebus'){
+    qbox.innerHTML='<div class="qbox"><p>'+esc(p.q)+'</p></div>';
+    if(p.rebusImage){document.getElementById('pz-rebus-wrap').style.display='block';document.getElementById('pz-rebus-img').src=p.rebusImage;}
+  } else {
+    qbox.innerHTML='<div class="qbox"><p style="white-space:pre-wrap">'+esc(p.q)+'</p></div>';
+  }
+  document.getElementById('pz-hint').textContent='💡 '+p.hint;
+  document.getElementById('pz-answer-area').style.display=solved?'none':'block';
+  document.getElementById('pz-answer').disabled=solved;
+  const rev=document.getElementById('pz-already-solved');
+  if(solved){rev.style.display='block';document.getElementById('pz-review-clue').textContent='Next clue: '+p.next;}
+  else rev.style.display='none';
+  showScreen('sc-puzzle');
+}
+function openMorseLink(){const p=state.puzzles.find(x=>x.id===currentPuzzleId);window.open((p&&p.morseLink)?p.morseLink:'https://morsecode.world/international/decoder/audio-decoder-adaptive.html','_blank');}
+function showHint(){document.getElementById('pz-hint').style.display='block';}
+function submitAnswer(){
+  const p=state.puzzles.find(x=>x.id===currentPuzzleId);if(!p)return;
+  const ua=document.getElementById('pz-answer').value.trim().toLowerCase().replace(/[^a-z0-9]/g,'');
+  const ca=p.a.toLowerCase().replace(/[^a-z0-9]/g,'');
+  he('pz-err');
+  if(ua===ca){
+    const h=state.hunters[player];
+    if(!h.found.includes(p.id)){h.found.push(p.id);save();}
+    pushScore(player,h.found.length);refreshHunt();showCelebration(p.id);
+  }else{se('pz-err','Not quite right — try again! 💪');}
+}
+
+// ============================================================
+// ADMIN
+// ============================================================
+function showAdminLogin(){showScreen('sc-admin-login');}
+function adminLogin(){const u=document.getElementById('al-user').value,p=document.getElementById('al-pass').value;if(u===ADMIN_U&&p===ADMIN_P){he('al-err');buildAdmin();showScreen('sc-admin');}else se('al-err','Wrong credentials! 🚫');}
+function exitAdmin(){if(player){refreshHunt();showScreen('sc-hunt');}else showScreen('sc-welcome');}
+function adminTab(t){
+  ['puzzles','codes','welcome','players'].forEach(x=>{document.getElementById('at-'+x).style.display=x===t?'block':'none';document.getElementById('atab-'+x).classList.toggle('active',x===t);});
+  if(t==='codes')renderCodes();if(t==='players')renderPlayers();if(t==='welcome')document.getElementById('welcome-edit').value=state.welcome;
+}
+function saveConfig(){const bin=document.getElementById('cfg-bin').value.trim(),key=document.getElementById('cfg-key').value.trim();if(!bin||!key){alert('Fill in both BIN ID and Access Key!');return;}state.binId=bin;state.apiKey=key;save();const ok=document.getElementById('cfg-ok');ok.style.display='inline';setTimeout(()=>ok.style.display='none',2500);}
+function buildAdmin(){
+  document.getElementById('cfg-bin').value=state.binId||'';
+  document.getElementById('cfg-key').value=state.apiKey||'';
+  const c=document.getElementById('puzzle-editor');c.innerHTML='';
+  state.puzzles.forEach(p=>{
+    const d=document.createElement('div');d.className='card';d.style.marginBottom='14px';
+    d.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">'+
+    '<span style="font-weight:700;color:var(--pink);font-size:.95rem">'+(p.icon||'🥚')+' Egg '+p.id+': '+esc(p.title)+'</span>'+
+    '<span class="pill pill-purple" style="font-size:.72rem">'+p.type+'</span></div>'+
+    '<div class="label-sm" style="margin-bottom:6px">Title</div><input type="text" value="'+esc(p.title)+'" id="pe-t-'+p.id+'">'+
+    '<div class="label-sm" style="margin-bottom:6px">Type</div>'+
+    '<select id="pe-ty-'+p.id+'" onchange="toggleExtras('+p.id+')">'+['riddle','pattern','scramble','math','truefalse','rebus','morse','mixedfont'].map(x=>'<option value="'+x+'"'+(p.type===x?' selected':'')+'>'+x+'</option>').join('')+'</select>'+
+    '<div class="label-sm" style="margin-bottom:6px">Question text</div>'+
+    '<textarea id="pe-q-'+p.id+'" rows="4" style="margin-bottom:12px">'+esc(p.q)+'</textarea>'+
+    '<div id="pe-rebus-'+p.id+'" style="'+(p.type==='rebus'?'':'display:none')+'">'+
+    '<div class="label-sm" style="margin-bottom:6px">Upload rebus image</div>'+
+    '<input type="file" accept="image/*" id="pe-rf-'+p.id+'" onchange="loadRebusImg('+p.id+')" style="margin-bottom:12px;font-size:.88rem;width:100%">'+
+    (p.rebusImage?'<img src="'+p.rebusImage+'" style="max-width:100%;max-height:130px;border-radius:12px;border:2.5px solid var(--coral-md);margin-bottom:10px">':'')+
+    '</div>'+
+    '<div id="pe-morse-'+p.id+'" style="'+(p.type==='morse'?'':'display:none')+'">'+
+    '<div class="label-sm" style="margin-bottom:6px">Morse code (dots/dashes)</div>'+
+    '<input type="text" value="'+esc(p.morseCode||'')+'" id="pe-mc-'+p.id+'">'+
+    '<div class="label-sm" style="margin-bottom:6px">Recording link URL</div>'+
+    '<input type="text" value="'+esc(p.morseLink||'')+'" id="pe-ml-'+p.id+'"></div>'+
+    '<div class="label-sm" style="margin-bottom:6px">Correct answer</div><input type="text" value="'+esc(p.a)+'" id="pe-a-'+p.id+'">'+
+    '<div class="label-sm" style="margin-bottom:6px">Hint</div><input type="text" value="'+esc(p.hint||'')+'" id="pe-h-'+p.id+'">'+
+    '<div class="label-sm" style="margin-bottom:6px">Next clue (shown on celebration page)</div><input type="text" value="'+esc(p.next)+'" id="pe-n-'+p.id+'">'+
+    '<div style="display:flex;gap:10px;align-items:center;margin-top:4px">'+
+    '<button class="btn btn-green btn-sm" onclick="savePuzzle('+p.id+')">Save ✅</button>'+
+    '<span id="pe-ok-'+p.id+'" style="font-size:.88rem;color:var(--green-dk);font-weight:700;display:none">Saved!</span></div>';
+    c.appendChild(d);
+  });
+}
+function toggleExtras(id){const t=document.getElementById('pe-ty-'+id).value;document.getElementById('pe-rebus-'+id).style.display=t==='rebus'?'block':'none';document.getElementById('pe-morse-'+id).style.display=t==='morse'?'block':'none';}
+function loadRebusImg(id){const f=document.getElementById('pe-rf-'+id).files[0];if(!f)return;const r=new FileReader();r.onload=e=>{const p=state.puzzles.find(x=>x.id===id);if(p){p.rebusImage=e.target.result;save();}};r.readAsDataURL(f);}
+function savePuzzle(id){
+  const p=state.puzzles.find(x=>x.id===id);if(!p)return;
+  p.title=document.getElementById('pe-t-'+id).value;p.type=document.getElementById('pe-ty-'+id).value;
+  p.q=document.getElementById('pe-q-'+id).value;p.a=document.getElementById('pe-a-'+id).value;
+  p.hint=document.getElementById('pe-h-'+id).value;p.next=document.getElementById('pe-n-'+id).value;
+  if(p.type==='morse'){p.morseCode=document.getElementById('pe-mc-'+id).value;p.morseLink=document.getElementById('pe-ml-'+id).value;}
+  save();const ok=document.getElementById('pe-ok-'+id);ok.style.display='inline';setTimeout(()=>ok.style.display='none',2000);
+}
+function renderCodes(){
+  const c=document.getElementById('codes-list');c.innerHTML='';
+  state.puzzles.forEach(p=>{const d=document.createElement('div');d.className='admin-row';d.innerHTML='<span style="font-weight:700;font-size:.95rem">'+(p.icon||'🥚')+' Egg '+p.id+'</span><div class="code-disp">'+state.codes[p.id]+'</div>';c.appendChild(d);});
+}
+function regenCodes(){if(!confirm('Regenerate all codes? Old codes will stop working.'))return;state.puzzles.forEach(p=>{state.codes[p.id]=mkCode();});save();renderCodes();}
+function renderPlayers(){
+  const c=document.getElementById('players-list');const hs=Object.values(state.hunters);
+  if(!hs.length){c.innerHTML='<p style="font-size:.95rem;color:var(--text-muted)">No hunters yet!</p>';return;}
+  c.innerHTML=hs.map(h=>'<div class="admin-row"><div><div style="font-weight:700;font-size:.95rem">'+esc(h.name)+'</div><div style="font-size:.8rem;color:var(--text-muted)">'+h.found.length+'/11 eggs</div></div><div class="progress-track" style="width:100px;margin:0;height:12px"><div class="progress-fill" style="width:'+Math.round((h.found.length/11)*100)+'%"></div></div></div>').join('');
+}
+function clearProgress(){if(!confirm('Clear all local hunter progress?'))return;state.hunters={};save();renderPlayers();}
+function saveWelcome(){state.welcome=document.getElementById('welcome-edit').value;document.getElementById('welcome-text').textContent=state.welcome;save();ss('welcome-saved','Saved! 🎉');setTimeout(()=>he('welcome-saved'),2000);}
+
+// INIT
+document.getElementById('welcome-text').textContent=state.welcome;
+</script>
+</body>
+</html>
